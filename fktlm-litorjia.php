@@ -5,7 +5,7 @@
  * Description:       Mampiseho ny votoaty ara-litorjia roa (Alahady Maraina sy Ritoaly) ao
  *                     anaty plugin tokana, miaraka amin'ny shortcode [fktlm_litorjia] izay
  *                     manana onglet eo ambony hifindrana amin'ny tsirairay.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.6
  * Requires PHP:      7.2
  * Author:            Yves
@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Tsy azo idirana mivantana.
 }
 
-define( 'AMG_VERSION', '1.0.0' );
+define( 'AMG_VERSION', '1.1.0' );
 define( 'AMG_PLUGIN_FILE', __FILE__ );
 define( 'AMG_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'AMG_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
