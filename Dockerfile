@@ -34,8 +34,7 @@ RUN chmod +x /usr/local/bin/render-start.sh
 
 ENV WORDPRESS_DB_HOST=127.0.0.1 \
     WORDPRESS_DB_NAME=fktlm_demo \
-    WORDPRESS_DB_USER=fktlm_demo \
-    WORDPRESS_DB_PASSWORD=fktlm_demo_internal_only
+    WORDPRESS_DB_USER=fktlm_demo
 
 EXPOSE 10000
 
