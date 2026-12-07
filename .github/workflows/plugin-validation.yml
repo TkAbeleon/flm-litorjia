@@ -1,0 +1,50 @@
+name: Plugin validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'fktlm-litorjia.php'
+      - 'includes/**'
+      - 'assets/miredo/**'
+      - 'assets/partitions/**'
+      - '.github/workflows/plugin-validation.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'fktlm-litorjia.php'
+      - 'includes/**'
+      - 'assets/miredo/**'
+      - 'assets/partitions/**'
+      - '.github/workflows/plugin-validation.yml'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+      - name: Check PHP syntax
+        run: |
+          php -l fktlm-litorjia.php
+          php -l includes/content-alahady-maraina.php
+      - name: Check JavaScript module syntax
+        run: |
+          node --check assets/miredo/viewer-init.js
+          node --check assets/miredo/src/viewer/index.js
+          node --check assets/miredo/src/viewer/viewer.js
+          node --check assets/miredo/src/viewer/viewer-ui.js
+          node --check assets/miredo/src/services/player.js
+          node --check assets/miredo/src/ui/render.js
+          node --check assets/miredo/src/domain/model.js
+          node --check assets/miredo/src/domain/notation.js
+          node --check assets/miredo/src/domain/pitch.js
+          node --check assets/miredo/src/domain/timeline.js
+          node --check assets/miredo/src/domain/lyrics-layout.js
+      - name: Validate Ry.json
+        run: |
+          node -e "const p=require('./assets/partitions/Ry.json'); if(p.document?.format!=='mrd'||p.document?.version!=='0.2'||p.document?.partition?.measures?.length!==6||p.document?.partition?.voices?.length!==4) process.exit(1); console.log('Ry.json: MireDo 0.2, 4 voices, 6 measures');"
