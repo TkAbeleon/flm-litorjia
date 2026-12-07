@@ -43,3 +43,11 @@
 .mrd-viewer .score-print-title h2{margin:0;color:#000;font:700 1.35em Georgia,"Times New Roman",serif}
 @media(max-width:640px){.mrd-viewer__player [data-part=progress]{flex-basis:100%}.mrd-viewer .score{padding:10px 0}}
 @media print{.mrd-viewer__player,.mrd-viewer [data-role=error]{display:none!important}.mrd-viewer .score{padding:0}.mrd-viewer .notation-system{break-inside:avoid}}
+
+.fktlm-miredo-partition-wrap { overflow: hidden; margin: 12px 0 18px; }
+.mrd-viewer__meta {
+  margin: 0 0 8px;
+  color: #111;
+  font: 600 .96rem/1.35 Georgia, "Times New Roman", serif;
+  text-align: center;
+}
