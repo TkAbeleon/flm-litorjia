@@ -33,7 +33,7 @@ require_once AMG_PLUGIN_DIR . 'includes/content-ritoaly.php';
 function fktlm_maybe_enqueue_assets() {
 	global $post;
 
-	$shortcodes    = array( 'fktlm_litorjia', 'alahady_maraina', 'ritoaly' );
+	$shortcodes    = array( 'fktlm_litorjia', 'alahady_maraina', 'ritoaly', 'fktlm_miredo_partition' );
 	$has_shortcode = false;
 
 	if ( is_a( $post, 'WP_Post' ) ) {
@@ -62,10 +62,71 @@ function fktlm_maybe_enqueue_assets() {
 	wp_enqueue_style( 'fktlm-ritoaly', AMG_PLUGIN_URL . 'assets/css/ritoaly.css', array( 'fktlm-shell' ), AMG_VERSION );
 	wp_enqueue_script( 'fktlm-ritoaly', AMG_PLUGIN_URL . 'assets/js/ritoaly.js', array(), AMG_VERSION, true );
 
+	// Visualiseur MireDo : modules ES locaux, sans CDN ni service externe.
+	wp_enqueue_style( 'fktlm-miredo-viewer', AMG_PLUGIN_URL . 'assets/miredo/viewer.css', array(), AMG_VERSION );
+	wp_enqueue_script( 'fktlm-miredo-viewer', AMG_PLUGIN_URL . 'assets/miredo/viewer-init.js', array(), AMG_VERSION, true );
+
 	// Switcher d'onglets (fonctionne na misy module iray na roa).
 	wp_enqueue_script( 'fktlm-shell', AMG_PLUGIN_URL . 'assets/js/shell.js', array(), AMG_VERSION, true );
 }
 add_action( 'wp_enqueue_scripts', 'fktlm_maybe_enqueue_assets' );
+
+/**
+ * Charge le point d'entrée MireDo comme module ES afin de conserver ses
+ * imports locaux relatifs (viewer, modèle, notation, chronologie et audio).
+ * Le filtre est compatible avec les versions WordPress prises en charge.
+ */
+function fktlm_miredo_module_script_tag( $tag, $handle, $src ) {
+	if ( 'fktlm-miredo-viewer' !== $handle ) {
+		return $tag;
+	}
+
+	return '<script type="module" src="' . esc_url( $src ) . '" id="fktlm-miredo-viewer-js"></script>';
+}
+add_filter( 'script_loader_tag', 'fktlm_miredo_module_script_tag', 10, 3 );
+
+/**
+ * [fktlm_miredo_partition file="ry"]
+ *
+ * Première intégration de test : le fichier est choisi dans une liste
+ * explicite, jamais depuis un chemin fourni librement par l'utilisateur.
+ */
+function fktlm_render_miredo_partition_shortcode( $atts ) {
+	$atts = shortcode_atts(
+		array( 'file' => 'ry' ),
+		$atts,
+		'fktlm_miredo_partition'
+	);
+
+	$partitions = array(
+		'ry' => array(
+			'path'  => 'assets/partitions/Ry.json',
+			'label' => 'Partition Ry Andriamanitra Tompo',
+		),
+	);
+
+	$key = sanitize_key( $atts['file'] );
+	if ( ! isset( $partitions[ $key ] ) ) {
+		return '<p class="fktlm-miredo-error">Partition MireDo non reconnue.</p>';
+	}
+
+	$file_path = AMG_PLUGIN_DIR . $partitions[ $key ]['path'];
+	if ( ! is_readable( $file_path ) ) {
+		return '<p class="fktlm-miredo-error">Le fichier de partition MireDo est introuvable.</p>';
+	}
+
+	$source_url = AMG_PLUGIN_URL . $partitions[ $key ]['path'];
+	static $instance = 0;
+	++$instance;
+
+	return '<div class="amg-table-wrap fktlm-miredo-partition-wrap">'
+		. '<div class="fktlm-miredo-mount" id="fktlm-miredo-' . esc_attr( $instance ) . '"'
+		. ' data-fktlm-miredo-partition="true"'
+		. ' data-mrd-source="' . esc_url( $source_url ) . '"'
+		. ' role="region" aria-label="' . esc_attr( $partitions[ $key ]['label'] ) . '"></div>'
+		. '</div>';
+}
+add_shortcode( 'fktlm_miredo_partition', 'fktlm_render_miredo_partition_shortcode' );
 
 /**
  * [fktlm_litorjia]
@@ -181,7 +242,7 @@ function fktlm_render_alahady_module() {
 						</div>
 						<div class="amg-section">
 							<div class="amg-section-content">
-								<?php echo $s['content']; // phpcs:ignore -- contenu HTML de confiance ?>
+								<?php echo do_shortcode( $s['content'] ); // phpcs:ignore -- HTML de confiance et shortcodes internes du plugin ?>
 							</div>
 						</div>
 					</section>
