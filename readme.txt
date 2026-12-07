@@ -65,3 +65,14 @@ ihany no ovaina na ampiana.
   arborescente feno votoaty, nalaina avy amin'ny ritoaly.html tany
   am-boalohany) ao anaty plugin tokana, miaraka amin'ny onglet switcher
   eo ambony.
+
+
+== Intégration MireDo ==
+
+La section 3 d'Alahady Maraina utilise maintenant le visualiseur en lecture seule de MireDo v2, avec écoute audio. La première partition de test est stockée localement dans assets/partitions/Ry.json.
+
+Le visualiseur réutilise les modules de MireDo v2 vendus dans assets/miredo/src/. Il n'utilise ni CDN ni service distant. Le shortcode peut aussi être appelé directement :
+
+[fktlm_miredo_partition file="ry"]
+
+Les noms de voix sont masqués par défaut. L'accolade reste visible. La partition de test contient quatre voix et six mesures, en Mi bémol et 4/4. Elle ne comporte pas encore de paroles saisies.
