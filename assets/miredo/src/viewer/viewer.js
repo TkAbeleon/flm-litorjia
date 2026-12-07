@@ -109,7 +109,15 @@ export function mount(container,config={}){
       if(options.showBrace===false){p.layout=p.layout||{};p.layout.barline=p.layout.barline||{};p.layout.barline.showBracket=false;}
       else if(options.showBrace===true){p.layout=p.layout||{};p.layout.barline=p.layout.barline||{};p.layout.barline.showBracket=true;}
       partition=p;selectedCouplet=options.couplet??Number(p.lyrics?.couplets?.[0]?.id??1);
-      selectedPass=1;const hasDc=(p.annotations||[]).some(a=>a.type==='daCapo');
+      selectedPass=1;
+      const tone=String(p.metadata?.referenceTone??'').replace(/b/g,'♭').replace(/#/g,'♯');
+      const signature=p.metadata?.timeSignature;
+      const signatureText=signature&&Number(signature.numerator)>0&&Number(signature.denominator)>0
+        ? Number(signature.numerator)+'/'+Number(signature.denominator) : '';
+      const musicalCaption=[tone?'Do dia '+tone:'',signatureText].filter(Boolean).join(' · ');
+      role('metadata').textContent=musicalCaption;
+      role('metadata').hidden=!musicalCaption;
+      const hasDc=(p.annotations||[]).some(a=>a.type==='daCapo');
       part('pass').hidden=!(options.showLyricPassSelector&&hasDc);
       player.setBpm(player.scoreTempo());role('tempo').value=String(player.scoreTempo());
       voices();draw(1);role('position').textContent=p.title?'Prêt · '+p.title:'Prêt';return{ok:true};
