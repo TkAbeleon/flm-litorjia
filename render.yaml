@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: flm-litorjia-demo
+    runtime: docker
+    plan: free
+    branch: main
+    autoDeploy: true
+    healthCheckPath: /
+    envVars:
+      - key: PORT
+        value: "10000"
+      - key: WORDPRESS_DB_HOST
+        value: 127.0.0.1
+      - key: WORDPRESS_DB_NAME
+        value: fktlm_demo
+      - key: WORDPRESS_DB_USER
+        value: fktlm_demo
+      - key: WORDPRESS_DB_PASSWORD
+        value: fktlm_demo_internal_only
+      - key: WP_ADMIN_USER
+        value: demo-admin
+      - key: WP_ADMIN_PASSWORD
+        generateValue: true
+      - key: WP_ADMIN_EMAIL
+        value: demo@example.com
