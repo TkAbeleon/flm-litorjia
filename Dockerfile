@@ -1,7 +1,7 @@
 # Déploiement de démonstration WordPress pour Render Free.
 # Le code du plugin est copié sans modification dans wp-content/plugins.
 
-FROM wordpress:6.8.3-php8.3-apache
+FROM wordpress:php8.3-apache
 
 RUN apt-get update \
     && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends \
@@ -9,6 +9,13 @@ RUN apt-get update \
     && rm -rf /var/lib/apt/lists/* \
     && mkdir -p /run/mysqld \
     && chown -R mysql:mysql /run/mysqld /var/lib/mysql
+
+# Réduire l'empreinte mémoire pour l'instance Render Free (512 MB).
+RUN printf '<IfModule mpm_prefork_module>\\nStartServers 1\\nMinSpareServers 1\\nMaxSpareServers 2\\nMaxRequestWorkers 3\\nMaxConnectionsPerChild 300\\n</IfModule>\\n' \
+      > /etc/apache2/conf-available/render-demo-mpm.conf \
+    && a2enconf render-demo-mpm \
+    && printf 'memory_limit=128M\\nmax_execution_time=90\\n' \
+      > /usr/local/etc/php/conf.d/render-demo.ini
 
 # WP-CLI sert uniquement à initialiser WordPress et activer le plugin au démarrage.
 RUN curl -fsSL https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar \
