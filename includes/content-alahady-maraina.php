@@ -109,25 +109,7 @@ function fktlm_get_alahady_sections() {
 			Kristy Tomponay. <em>Amena.</em></p>
 
 			<p class="amg-rubric">Ny Fiangonana mivavaka an-kira hoe:</p>
-			<div class="amg-table-wrap">
-			<table class="amg-notation">
-				<caption>Do dia E&#9837; &nbsp; 4/4</caption>
-				<tbody>
-					<tr class="amg-notes">
-						<td>d.d</td><td>d : d</td><td>r : r.r</td><td>r : r</td><td>d : d.d</td><td>r : r.r</td><td>m&#770;</td><td>m.m</td><td>m : r</td><td>r : di</td><td>r : &ndash;</td><td>&ndash;</td>
-					</tr>
-					<tr class="amg-notes">
-						<td>l,.l,</td><td>s, : s,</td><td>t, : t,.t,</td><td>t, : t,</td><td>l, : l,.l,</td><td>l, : l,.l,</td><td>t,</td><td>si,.l,</td><td>d : l,.ta,</td><td>l, : l,</td><td>l, : &ndash;</td><td>&ndash;</td>
-					</tr>
-					<tr class="amg-notes">
-						<td>f.f</td><td>s : m</td><td>s : s.s</td><td>s : f</td><td>m : m.m</td><td>f : l.l</td><td>si</td><td>m.m</td><td>m : f</td><td>m : m</td><td>f : &ndash;</td><td>&ndash;</td>
-					</tr>
-					<tr class="amg-notes">
-						<td>f.f</td><td>m : d</td><td>s, : s,.s,</td><td>s, : s,</td><td>l, : l,.s,</td><td>f, : f.f</td><td>m</td><td>m.d</td><td>l, : f,.s,</td><td>l, : l,</td><td>r : &ndash;</td><td>&ndash;</td>
-					</tr>
-				</tbody>
-			</table>
-			</div>
+			[fktlm_miredo_partition file="ry"]
 
 			<div class="amg-dialogue">
 				<span class="amg-speaker amg-fiangonana">Fiangonana <span class="amg-note">&#9834;</span></span>
