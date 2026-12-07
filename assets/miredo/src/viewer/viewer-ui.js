@@ -13,6 +13,7 @@ export function viewerMarkup() {
       <div data-part="progress"><span data-role="position">Chargement…</span><div class="mrd-viewer__track"><i data-role="fill"></i></div></div>
     </div>
     <p data-role="error" role="alert" hidden></p>
+    <div class="mrd-viewer__meta" data-role="metadata" aria-label="Informations musicales" hidden></div>
     <div class="score" data-role="score" data-mode="render" data-readonly="true" data-voice-names="hide"></div>
   </div>`;
 }
